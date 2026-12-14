@@ -225,6 +225,20 @@ body.scrolled .pill { background: rgba(255,255,255,.85); box-shadow: 0 12px 34px
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .sky i, .blob, .float, .ticker > div, .flag-shape svg, .cta::before, .cta::after { animation: none; } .btn, .chip, .cloud li, .band-row, .social a { transition: none; } }
 @media (max-width: 560px) { .ver span { display: none; } .ver { font-size: .74rem; padding: 4px 11px; } }
 
+/* phones and narrow windows: labels sit under the photo, never over her face */
+.kicker, .foot h3, .reach small { word-spacing: .18em; }
+.creds { display: block; font-size: .56em; font-weight: 700; letter-spacing: 0; color: var(--text); margin-top: 8px; line-height: 1.4; }
+@media (max-width: 1000px) {
+  .hero-art { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+  .hero-art .blob { width: min(300px, 100%); margin-bottom: 10px; }
+  .hero-art .float { position: static; animation: none; font-size: .8rem; padding: 8px 14px; }
+}
+@media (max-width: 800px) { .meet { margin: 16px 0 0; max-width: none; } .meet.flat { margin: 0; } }
+@media (max-width: 560px) { .ver { position: static; display: block; margin: 0; border: 0; border-radius: 0; box-shadow: none; text-align: center; padding: 7px; background: #fff6d6; color: #5c4708; font-size: .78rem; } .ver span { display: inline; } }
+@media (max-width: 560px) { .actions { flex-direction: column; align-items: stretch; max-width: 340px; margin-inline: auto; } .actions .btn { width: 100%; } .cta .actions { max-width: 300px; } }
+@media (max-width: 800px) { .journey::before { display: none; } .journey li:not(:last-child)::after { content: ""; position: absolute; left: 29.5px; top: 62px; bottom: -26px; width: 3px; background: #b9c6fb; } }
+.prices div { min-width: 210px; } @media (max-width: 560px) { .prices div { flex: 1 1 100%; } }
+
 /* ---- Shared by both versions: motion, map, state icons, blog, FAQ, small helpers ---- */
 @view-transition { navigation: auto; }
 [hidden] { display: none !important; }
