@@ -20,6 +20,14 @@
     });
   }
 
+  // Grid lines draw themselves the first time they are seen.
+  if (!still && 'IntersectionObserver' in window) {
+    var draw = new IntersectionObserver(function (list) {
+      list.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('on'); draw.unobserve(en.target); } });
+    }, { rootMargin: '0px 0px -15% 0px' });
+    $('.gridlines').forEach(function (g) { g.classList.add('draw'); draw.observe(g); });
+  }
+
   // Scroll progress line, shrinking header and back-to-top button.
   var bar = make('div', 'progress');
   var up = make('button', 'totop', '↑');

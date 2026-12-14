@@ -141,6 +141,21 @@ body.scrolled .head .brand { display: none; }
 @media (max-width: 560px) { .ver { bottom: 84px; left: 10px; } .states .btn { gap: 6px; font-size: .76rem; } .states .st-ico { width: 26px; height: 26px; } }
 @media (max-width: 560px) { .ver span { display: none; } .ver { font-size: .74rem; padding: 4px 11px; } }
 
+/* grid lines that draw in between sections */
+.cols.gridlines { gap: 0; }
+.gridlines > * { position: relative; padding: 30px 24px; }
+.gridlines > *::before, .gridlines > *::after { content: ""; position: absolute; background: #9aa6b1; transition: transform .9s cubic-bezier(.6,0,.2,1) .15s; }
+.gridlines > *::before { left: 0; right: 0; top: 0; height: 1px; transform-origin: 0 50%; }
+.gridlines > *::after { left: 0; top: 0; bottom: 0; width: 1px; transform-origin: 50% 0; transition-delay: .45s; }
+.gridlines > :nth-child(-n+3)::before, .gridlines > :nth-child(3n+1)::after { display: none; }
+.gridlines.draw > *::before { transform: scaleX(0); }
+.gridlines.draw > *::after { transform: scaleY(0); }
+.gridlines.draw.on > *::before, .gridlines.draw.on > *::after { transform: none; }
+@media (max-width: 800px) {
+  .gridlines > :nth-child(n)::after { display: none; }
+  .gridlines > :nth-child(n+2)::before { display: block; }
+}
+
 /* ---- Shared by both versions: motion, map, state icons, blog, FAQ, small helpers ---- */
 @view-transition { navigation: auto; }
 [hidden] { display: none !important; }
