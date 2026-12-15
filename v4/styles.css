@@ -628,3 +628,13 @@ body .chip.ctl small { color: var(--navy); font-weight: 700; }
   .t-d .sec { padding: 52px 0; }
   .t-d .pill { padding: 10px 0; }
 }
+
+/* states without a map: two plain lists */
+.state-groups { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; margin-top: 30px; }
+.state-groups h3 { font-size: 1.3rem; margin-bottom: 6px; }
+.state-groups p { color: var(--text); margin-bottom: 14px; }
+.idx.one { grid-template-columns: 1fr; margin-top: 0; }
+.idx.one li:nth-child(2) { border-top: 0; }
+.idx .sn { display: flex; align-items: center; gap: 14px; }
+.idx .st-ico { width: 34px; height: 34px; fill: rgba(111,146,121,.18); stroke: #6f9279; }
+@media (max-width: 900px) { .state-groups { grid-template-columns: 1fr; gap: 36px; } }
