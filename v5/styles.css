@@ -484,6 +484,19 @@ section[id], .sec[id] { scroll-margin-top: 100px; }
 body .chip.ctl { border-color: var(--blue); background: var(--tint); box-shadow: inset 0 0 0 1px var(--blue); }
 body .chip.ctl small { color: var(--navy); font-weight: 700; }
 
+/* the arrow belongs to its menu item: hover and current highlight wrap both */
+.nav .dd { border-radius: 999px; transition: background .2s; }
+.nav .dd:hover, .nav .dd.open { background: rgba(143,208,251,.3); }
+.nav .dd .dd-t, .nav .dd .dd-t:hover, .nav .dd .dd-t[aria-current] { background: none; box-shadow: none; }
+.nav .dd:has(.dd-t[aria-current]) { background: var(--navy); }
+.nav .dd:has(.dd-t[aria-current]) .dd-t, .nav .dd:has(.dd-t[aria-current]) .dd-b { color: #fff; }
+.dd-b { margin-left: -8px; width: 28px; }
+@media (max-width: 1080px) {
+  .nav .dd:hover, .nav .dd.open { background: none; }
+  .nav .dd:has(.dd-t[aria-current]) { border-radius: 16px; }
+  .nav .dd:has(.dd-t[aria-current]) .dd-m a { color: var(--navy); }
+}
+
 /* ---- Version 5: glassy silk, pale blue and white, frosted panels (inspired by a soft flowing-fabric background Sharanna's team liked) ---- */
 .t-e { --navy: #17395f; --text: #46637f; --blue: #3b79c4; --sky: #a9c8ec; --ice: #eaf3fc; --coral: #7fa6d9; --glass: rgba(255,255,255,.55); --edge: rgba(255,255,255,.85);
   --shadow: 0 20px 60px rgba(60, 110, 180, .16); --font: Outfit, "Segoe UI", system-ui, sans-serif;
@@ -583,3 +596,5 @@ body .chip.ctl small { color: var(--navy); font-weight: 700; }
   .svc-d summary b { font-size: 1.25rem; display: block; }
   .svc-d summary { display: block; }
 }
+.t-e .nav .dd:has(.dd-t[aria-current]) { background: rgba(255,255,255,.9); box-shadow: 0 4px 14px rgba(60,110,180,.18); }
+.t-e .nav .dd:has(.dd-t[aria-current]) .dd-t, .t-e .nav .dd:has(.dd-t[aria-current]) .dd-b { color: var(--navy); }
