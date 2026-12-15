@@ -112,11 +112,21 @@
   // Insurance page: choose a state to see only its plans (all states show without this).
   var ins = document.querySelector('[data-ins]');
   if (ins) {
-    var rows = $('.plans tbody tr'), pick = function (name) {
+    var rows = $('[data-state]'), pick = function (name) {
       $('[data-st]', ins).forEach(function (o) { o.setAttribute('aria-pressed', String(o.getAttribute('data-st') === name)); });
       rows.forEach(function (r) { r.hidden = name !== 'All' && r.getAttribute('data-state') !== name; });
     };
     $('[data-st]', ins).forEach(function (b) { b.addEventListener('click', function () { pick(b.getAttribute('data-st')); }); });
-    var want = decodeURIComponent((location.hash.match(/^#state-(.+)$/) || [])[1] || ''); if (want) pick(want);
+    var want = decodeURIComponent((location.hash.match(/^#state-(.+)$/) || [])[1] || ''); if (want) pick(want); else if (ins.getAttribute('data-default')) pick(ins.getAttribute('data-default'));
+    $('.plans tbody tr').length;
   }
+
+  // Tabs (conditions on version 5).
+  $('[data-tabs]').forEach(function (t) {
+    var tabs = $('[data-tab]', t), panels = $('.tabpanel', t);
+    tabs.forEach(function (b) { b.addEventListener('click', function () {
+      tabs.forEach(function (o) { o.setAttribute('aria-selected', String(o === b)); });
+      panels.forEach(function (pn) { pn.hidden = pn.id !== b.getAttribute('data-tab'); });
+    }); });
+  });
 })();
