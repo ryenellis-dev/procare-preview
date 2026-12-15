@@ -94,4 +94,29 @@
       a.addEventListener('blur', leave);
     });
   });
+
+  // Dropdown menus (Services, Resources): the small arrow opens them, for touch and keyboard.
+  var dds = $('.dd');
+  dds.forEach(function (d) {
+    var b = d.querySelector('.dd-b');
+    b.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var open = !d.classList.contains('open');
+      dds.forEach(function (o) { o.classList.remove('open'); o.querySelector('.dd-b').setAttribute('aria-expanded', 'false'); });
+      d.classList.toggle('open', open); b.setAttribute('aria-expanded', String(open));
+    });
+  });
+  document.addEventListener('click', function (e) { dds.forEach(function (d) { if (!d.contains(e.target)) { d.classList.remove('open'); d.querySelector('.dd-b').setAttribute('aria-expanded', 'false'); } }); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') dds.forEach(function (d) { d.classList.remove('open'); d.querySelector('.dd-b').setAttribute('aria-expanded', 'false'); }); });
+
+  // Insurance page: choose a state to see only its plans (all states show without this).
+  var ins = document.querySelector('[data-ins]');
+  if (ins) {
+    var rows = $('.plans tbody tr'), pick = function (name) {
+      $('[data-st]', ins).forEach(function (o) { o.setAttribute('aria-pressed', String(o.getAttribute('data-st') === name)); });
+      rows.forEach(function (r) { r.hidden = name !== 'All' && r.getAttribute('data-state') !== name; });
+    };
+    $('[data-st]', ins).forEach(function (b) { b.addEventListener('click', function () { pick(b.getAttribute('data-st')); }); });
+    var want = decodeURIComponent((location.hash.match(/^#state-(.+)$/) || [])[1] || ''); if (want) pick(want);
+  }
 })();
